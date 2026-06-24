@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BWB Algorithm Simulator</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="container">
+
+    <header class="hdr">
+      <h1>Black-White Bakery Simulator</h1>
+      <p class="subtitle">Demostración Visual de Exclusión Mutua Acotada · Algoritmo BWB</p>
+      <p id="db-status" class="db-status">Verificando conexión a la base de datos…</p>
+    </header>
+
+    <div class="global-color-box">
+      <span class="dim">Color Global de la Panadería:</span>
+      <span id="global-color" class="global-color-value">BLACK</span>
+    </div>
+
+    <section class="cards" id="cards-container" aria-label="Procesos"></section>
+
+    <section class="cs-outer">
+      <p class="section-label">[ Sección Crítica de la Memoria ]</p>
+      <div id="cs-box" class="cs-box">
+        <span id="cs-text">Sección Vacía — Ningún proceso en ejecución crítica</span>
+      </div>
+    </section>
+
+    <section class="log-outer">
+      <p class="section-label">[ Log de Eventos ]</p>
+      <div id="log-box" class="log-box" aria-live="polite"></div>
+    </section>
+
+    <div class="buttons-row">
+      <button id="btn-reset" class="btn btn-red">⟳ Reiniciar Simulación</button>
+      <button id="btn-pdf" class="btn btn-blue">📄 Exportar PDF</button>
+    </div>
+
+  </div>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
